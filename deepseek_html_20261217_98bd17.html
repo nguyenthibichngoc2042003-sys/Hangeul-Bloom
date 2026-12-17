@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국어 안녕 1 – 50 chặng · Kyung Hee 초급1 Grammar</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    background: linear-gradient(135deg,#fff5eb 0%,#ffe8d6 100%);
+    color:#333; line-height:1.6; padding:20px;
+  }
+  .container { max-width:1100px; margin:0 auto; }
+
+  header {
+    background: linear-gradient(135deg,#ff7e29,#ff9a56);
+    color:#fff; padding:32px; border-radius:22px; text-align:center;
+    margin-bottom:22px; box-shadow:0 8px 25px rgba(255,126,41,.3);
+  }
+  header .hanja { font-size:2.2em; margin-bottom:6px; }
+  header h1 { font-size:1.7em; margin-bottom:6px; }
+  header p { opacity:.95; font-size:.95em; }
+  header .progress-info {
+    margin-top:12px; background:rgba(255,255,255,.2);
+    display:inline-block; padding:6px 16px; border-radius:999px;
+    font-size:.9em;
+  }
+
+  .chapters-bar {
+    display:flex; gap:6px; flex-wrap:wrap; margin-bottom:22px;
+    background:#fff; padding:14px; border-radius:16px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);
+    max-height:260px; overflow-y:auto;
+  }
+  .chap-pill {
+    padding:6px 11px; border-radius:999px; background:#fff5eb;
+    color:#ff7e29; font-weight:600; font-size:.82em; cursor:pointer;
+    border:2px solid #ffd4b3; transition:.2s; white-space:nowrap;
+  }
+  .chap-pill:hover { background:#ffe0cc; }
+  .chap-pill.active { background:#ff7e29; color:#fff; border-color:#ff7e29; }
+  .chap-pill.done { background:#34c759; color:#fff; border-color:#34c759; }
+
+  .chapter { display:none; animation:fadeIn .35s ease; }
+  .chapter.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:none;} }
+
+  .chap-header {
+    background:#fff; border-radius:18px; padding:22px; margin-bottom:18px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06); border-left:6px solid #ff7e29;
+  }
+  .chap-header .label { color:#ff7e29; font-weight:700; font-size:.9em; letter-spacing:1px; }
+  .chap-header h2 { font-size:1.5em; margin:6px 0; color:#333; }
+  .chap-header .focus { color:#777; font-style:italic; }
+  .chap-header .badge {
+    display:inline-block; margin-top:8px; padding:4px 12px; border-radius:999px;
+    font-size:.8em; font-weight:600;
+  }
+  .badge.full { background:#e8f8ee; color:#1b8a3d; }
+  .badge.skeleton { background:#fff3cd; color:#8a6d00; }
+
+  .section {
+    background:#fff; border-radius:18px; padding:22px; margin-bottom:18px;
+    box-shadow:0 3px 12px rgba(0,0,0,.06);
+  }
+  .section h3 { color:#ff7e29; font-size:1.15em; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+
+  .vocab-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; }
+  .vocab-card {
+    background:#fffaf5; border-radius:12px; padding:12px; border:1px solid #ffe0cc;
+    position:relative;
+  }
+  .vocab-card .kr { font-size:1.05em; font-weight:700; color:#2c5fa8; }
+  .vocab-card .vi { color:#555; font-size:.88em; margin-top:2px; }
+  .vocab-card .tag {
+    position:absolute; top:6px; right:6px; font-size:.65em;
+    padding:2px 7px; border-radius:999px; background:#ff7e29; color:#fff;
+  }
+  .vocab-card .tag.ext { background:#8e44ad; }
+
+  .grammar-block {
+    background:#fffaf5; border-left:4px solid #2c5fa8; border-radius:10px;
+    padding:16px; margin-bottom:14px;
+  }
+  .grammar-block h4 { color:#2c5fa8; margin-bottom:8px; }
+  .grammar-block .formula {
+    background:#e8f0ff; padding:8px 14px; border-radius:8px;
+    font-family:'Consolas',monospace; color:#1e4580;
+    display:inline-block; margin:6px 0; font-weight:600;
+  }
+  .grammar-block .ex { margin:6px 0; }
+  .grammar-block .ex .kr { color:#2c5fa8; font-weight:600; }
+  .grammar-block .ex .vi { color:#777; font-size:.9em; font-style:italic; }
+  .grammar-block .note { color:#e07b00; font-size:.9em; margin-top:6px; }
+
+  .dialogue {
+    background:#fffaf5; border-radius:12px; padding:16px; margin-bottom:12px;
+  }
+  .dialogue .scene-title { font-weight:700; color:#2c5fa8; margin-bottom:8px; }
+  .dialogue .line { display:flex; gap:10px; margin:8px 0; align-items:flex-start; }
+  .dialogue .speaker {
+    background:#ff7e29; color:#fff; font-weight:700; border-radius:50%;
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .dialogue .speaker.b { background:#2c5fa8; }
+  .dialogue .text .kr { font-weight:600; color:#333; }
+  .dialogue .text .vi { font-size:.88em; color:#777; font-style:italic; }
+  .dialogue .play-btn {
+    margin-left:auto; background:#2c5fa8; color:#fff; border:none;
+    border-radius:8px; padding:6px 12px; cursor:pointer; font-size:.85em;
+  }
+  .dialogue .play-btn:hover { background:#1e4580; }
+
+  .fill-card {
+    background:#fffaf5; border-radius:12px; padding:16px; margin-bottom:12px;
+    border:1px solid #ffe0cc;
+  }
+  .fill-card .sent { font-size:1.08em; font-weight:600; color:#2c5fa8; margin-bottom:8px; }
+  .fill-card .blank { display:inline-block; min-width:80px; border-bottom:2px solid #2c5fa8; text-align:center; }
+  .fill-input-row { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; }
+  .fill-input {
+    flex:1; min-width:160px; padding:10px 14px; border-radius:10px;
+    border:2px solid #ddd; font-size:1em; outline:none;
+  }
+  .fill-input:focus { border-color:#2c5fa8; }
+  .fill-input.correct { border-color:#34c759; background:#e8f8ee; }
+  .fill-input.wrong { border-color:#ff3b30; background:#fdecec; }
+  .fill-feedback { margin-top:8px; padding:8px 12px; border-radius:8px; font-size:.9em; display:none; }
+  .fill-feedback.show { display:block; }
+  .fill-feedback.correct { background:#e8f8ee; color:#1b8a3d; }
+  .fill-feedback.wrong { background:#fdecec; color:#c62828; }
+
+  .btn {
+    padding:9px 18px; border:none; border-radius:10px;
+    background:#ff7e29; color:#fff; font-weight:600; cursor:pointer;
+    transition:.2s; font-size:.9em;
+  }
+  .btn:hover { background:#e86a1a; }
+  .btn.secondary { background:#fff; color:#ff7e29; border:2px solid #ff7e29; }
+  .btn.secondary:hover { background:#fff5eb; }
+
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; }
+  .flip-card { height:100px; perspective:800px; cursor:pointer; }
+  .flip-inner {
+    position:relative; width:100%; height:100%;
+    transition:transform .5s; transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+  .flip-front, .flip-back {
+    position:absolute; width:100%; height:100%;
+    backface-visibility:hidden; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:6px; font-weight:600; font-size:.9em;
+  }
+  .flip-front { background:linear-gradient(135deg,#ff7e29,#ff9a56); color:#fff; }
+  .flip-back { background:#fff; color:#2c5fa8; border:2px solid #ffd4b3; transform:rotateY(180deg); }
+
+  .chap-footer { text-align:center; margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+
+  .nav-btns { display:flex; justify-content:space-between; margin-top:14px; gap:10px; }
+
+  .notice {
+    background:#fffbea; border-left:4px solid #ffc107; border-radius:10px;
+    padding:14px; margin-bottom:18px; font-size:.92em; color:#8a6d00;
+  }
+
+  @media(max-width:600px){
+    header .hanja { font-size:1.6em; }
+    header h1 { font-size:1.2em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="hanja">한</div>
+    <h1>한국어 안녕 1</h1>
+    <p>50 chặng học giao tiếp · Kyung Hee 초급1 Grammar</p>
+    <div class="progress-info" id="progress-info">Tiến độ: 0/50 chặng</div>
+  </header>
+
+  <div class="notice">
+    📌 <strong>Lưu ý:</strong> Bài 1–2 có nội dung đầy đủ từ sách. Bài 3–50 dựng theo danh sách 50 ngữ pháp (trang 1 file) — mẫu câu & từ vựng là tham khảo, giúp ôn tập theo ngữ pháp.
+  </div>
+
+  <div class="chapters-bar" id="chapters-bar"></div>
+  <div id="chapters-container"></div>
+</div>
+
+<script>
+/* ============ DỮ LIỆU 50 CHẶNG ============ */
+function mk(id, title, focus, vocab, grammar, dialogue, fill, cards, type='skeleton') {
+  return { id, type, title, focus, vocab, grammar, dialogues: dialogue, fill, cards };
+}
+
+const chapters = [
+  {
+    id: 1, type: "full",
+    title: "Bài 1: 명사 입니다, 명사 입니까?",
+    focus: "Giới thiệu bản thân, đồ vật; hỏi 'Là ...? / Có phải ... không?'",
+    vocab: [
+      {kr:"학생", vi:"học sinh", tag:"Sách"},
+      {kr:"선생님", vi:"giáo viên", tag:"Sách"},
+      {kr:"의자", vi:"ghế", tag:"Sách"},
+      {kr:"책상", vi:"bàn học", tag:"Sách"},
+      {kr:"교실", vi:"lớp học", tag:"Sách"},
+      {kr:"학교", vi:"trường học", tag:"Sách"},
+      {kr:"누구", vi:"ai", tag:"Sách"},
+      {kr:"친구", vi:"bạn bè", tag:"Sách"},
+      {kr:"무엇", vi:"cái gì", tag:"Sách"},
+      {kr:"시계", vi:"đồng hồ", tag:"Sách"},
+      {kr:"어디", vi:"ở đâu", tag:"Sách"},
+      {kr:"은행", vi:"ngân hàng", tag:"Sách"},
+      {kr:"식당", vi:"nhà ăn", tag:"Mở rộng"},
+      {kr:"도서관", vi:"thư viện", tag:"Mở rộng"}
+    ],
+    grammar: [{
+      title:"명사 입니다 / 명사 입니까?",
+      formula:"N + 입니다 (là ...) / N + 입니까? (là ... phải không?)",
+      examples:[
+        {kr:"학생입니다.", vi:"Tôi là học sinh."},
+        {kr:"선생님입니까?", vi:"Có phải là giáo viên không?"},
+        {kr:"네, 선생님입니다.", vi:"Vâng, là giáo viên."},
+        {kr:"아니요, 학생입니다.", vi:"Không, là học sinh."}
+      ],
+      note:"입니다 là dạng trang trọng của 이에요/예요. 입니까? là câu hỏi."
+    }],
+    dialogues: [
+      { scene:"1-1 · Trong lớp học (trang 14, sách)", lines:[
+        {s:"가", kr:"흥영 씨, 베트남 사람입니까?", vi:"Hưng Young, bạn là người Việt Nam phải không?"},
+        {s:"나", kr:"네, 베트남 사람입니다.", vi:"Vâng, tôi là người Việt Nam."}
+      ]},
+      { scene:"1-2 · Hỏi tên và đồ vật (trang 14, sách)", lines:[
+        {s:"가", kr:"장민입니까?", vi:"Bạn là Jang Min phải không?"},
+        {s:"나", kr:"네, 장민입니다.", vi:"Vâng, tôi là Jang Min."},
+        {s:"가", kr:"한국어 책입니까?", vi:"Đây là sách tiếng Hàn phải không?"},
+        {s:"나", kr:"네, 한국어 책입니다.", vi:"Vâng, là sách tiếng Hàn."},
+        {s:"가", kr:"루카스 씨 친구입니까?", vi:"Bạn là bạn của Lucas phải không?"},
+        {s:"나", kr:"아니요, 동생입니다.", vi:"Không, là em trai/em gái."}
+      ]}
+    ],
+    fill: [
+      {sent:"학생___.", answer:"입니다", vi:"Tôi là học sinh."},
+      {sent:"선생님___?", answer:"입니까", vi:"Có phải là giáo viên không?"},
+      {sent:"네, ___입니다.", answer:"교실", vi:"Vâng, là lớp học."},
+      {sent:"아니요, ___입니다.", answer:"의자", vi:"Không, là ghế."},
+      {sent:"___입니까?", answer:"누구", vi:"Là ai?"},
+      {sent:"___입니까?", answer:"어디", vi:"Ở đâu?"}
+    ],
+    cards: [
+      {front:"입니다", back:"là (trang trọng)"},
+      {front:"입니까?", back:"là ... phải không?"},
+      {front:"학생", back:"học sinh"},
+      {front:"선생님", back:"giáo viên"},
+      {front:"누구", back:"ai"},
+      {front:"무엇", back:"cái gì"},
+      {front:"어디", back:"ở đâu"},
+      {front:"교실", back:"lớp học"}
+    ]
+  },
+  {
+    id: 2, type: "full",
+    title: "Bài 2: 명사 은/는",
+    focus: "Trợ từ chủ đề 은/는",
+    vocab: [
+      {kr:"형", vi:"anh trai", tag:"Sách"},
+      {kr:"동생", vi:"em trai/em gái", tag:"Sách"},
+      {kr:"저", vi:"tôi (khiêm nhường)", tag:"Sách"},
+      {kr:"누나", vi:"chị gái (của nam)", tag:"Sách"},
+      {kr:"책상", vi:"bàn học", tag:"Sách"},
+      {kr:"과자", vi:"bánh kẹo", tag:"Sách"},
+      {kr:"연필", vi:"bút chì", tag:"Sách"},
+      {kr:"의자", vi:"ghế", tag:"Sách"},
+      {kr:"공원", vi:"công viên", tag:"Sách"},
+      {kr:"여기", vi:"ở đây", tag:"Sách"},
+      {kr:"서점", vi:"hiệu sách", tag:"Sách"},
+      {kr:"학교", vi:"trường học", tag:"Sách"},
+      {kr:"이것", vi:"cái này", tag:"Sách"},
+      {kr:"회사원", vi:"nhân viên công ty", tag:"Mở rộng"}
+    ],
+    grammar: [{
+      title:"명사 은 / 는",
+      formula:"N + 은 (có batchim) / 는 (không batchim)",
+      examples:[
+        {kr:"저는 루카스입니다.", vi:"Tôi là Lucas."},
+        {kr:"형은 회사원입니다.", vi:"Anh trai tôi là nhân viên công ty."},
+        {kr:"이것은 한국어 책입니다.", vi:"Đây là sách tiếng Hàn."}
+      ],
+      note:"은/는 đánh dấu chủ đề câu. Có batchim → 은; không batchim → 는."
+    }],
+    dialogues: [
+      { scene:"2-1 · Gặp mặt (trang 18, sách)", lines:[
+        {s:"가", kr:"저는 루카스입니다. 저는 미국 사람입니다. 만나서 반갑습니다.", vi:"Tôi là Lucas. Tôi là người Mỹ. Rất vui được gặp bạn."},
+        {s:"나", kr:"안녕하세요? 저는 김민수입니다.", vi:"Xin chào? Tôi là Kim Minsu."}
+      ]},
+      { scene:"2-2 · Hỏi đồ vật (trang 18, sách)", lines:[
+        {s:"가", kr:"이것은 한국어 책입니까?", vi:"Đây là sách tiếng Hàn phải không?"},
+        {s:"나", kr:"네, 이것은 한국어 책입니다.", vi:"Vâng, đây là sách tiếng Hàn."},
+        {s:"가", kr:"형은 학생입니까?", vi:"Anh trai bạn là học sinh phải không?"},
+        {s:"나", kr:"아니요, 형은 회사원입니다.", vi:"Không, anh trai tôi là nhân viên công ty."}
+      ]}
+    ],
+    fill: [
+      {sent:"형___.", answer:"은", vi:"Anh trai (chủ đề) ..."},
+      {sent:"저___.", answer:"는", vi:"Tôi (chủ đề) ..."},
+      {sent:"동생___ 학생입니다.", answer:"은", vi:"Em tôi là học sinh."},
+      {sent:"누나___ 회사원입니다.", answer:"는", vi:"Chị tôi là nhân viên công ty."},
+      {sent:"이것___ 한국어 책입니다.", answer:"은", vi:"Đây là sách tiếng Hàn."}
+    ],
+    cards: [
+      {front:"은", back:"trợ từ chủ đề (có batchim)"},
+      {front:"는", back:"trợ từ chủ đề (không batchim)"},
+      {front:"형", back:"anh trai"},
+      {front:"동생", back:"em"},
+      {front:"누나", back:"chị gái (của nam)"},
+      {front:"저", back:"tôi (khiêm nhường)"},
+      {front:"이것", back:"cái này"},
+      {front:"회사원", back:"nhân viên công ty"}
+    ]
+  }
+];
+
+/* ===== CÁC BÀI 3–50 ===== */
+const extra = [
+  {id:3, title:"명사 이/가", formula:"N + 이 (có batchim) / 가 (không batchim)", focus:"Trợ từ chủ ngữ",
+   ex:[["책이 있어요.","Có quyển sách."],["친구가 와요.","Bạn đến."],["사람이 많아요.","Có nhiều người."]],
+   note:"이/가 đánh dấu chủ ngữ, thường dùng khi giới thiệu thông tin mới.",
+   vocab:[["이","trợ từ chủ ngữ (có batchim)"],["가","trợ từ chủ ngữ (không batchim)"],["책","sách"],["친구","bạn"],["사람","người"]],
+   dlg:[["책이 있습니까?","Có sách không?"],["네, 책이 있습니다.","Vâng, có sách."]],
+   fill:[["책___ 있어요.","이","Có sách."],["친구___ 와요.","가","Bạn đến."],["사람___ 많아요.","이","Có nhiều người."]]},
+
+  {id:4, title:"명사 을/를", formula:"N + 을 (có batchim) / 를 (không batchim)", focus:"Trợ từ tân ngữ",
+   ex:[["밥을 먹어요.","Tôi ăn cơm."],["커피를 마셔요.","Tôi uống cà phê."],["책을 읽어요.","Tôi đọc sách."]],
+   note:"을/를 đánh dấu tân ngữ trực tiếp.",
+   vocab:[["을","trợ từ tân ngữ (có batchim)"],["를","trợ từ tân ngữ (không batchim)"],["밥","cơm"],["커피","cà phê"],["물","nước"]],
+   dlg:[["밥을 먹습니까?","Bạn ăn cơm không?"],["네, 밥을 먹어요.","Vâng, tôi ăn cơm."]],
+   fill:[["밥___ 먹어요.","을","Ăn cơm."],["커피___ 마셔요.","를","Uống cà phê."],["물___ 마셔요.","을","Uống nước."]]},
+
+  {id:5, title:"명사 에 가다 / 에 오다", formula:"N + 에 + 가다/오다", focus:"Đi đến / đến nơi",
+   ex:[["학교에 가요.","Tôi đi đến trường."],["집에 와요.","Tôi về nhà."],["한국에 와요.","Tôi đến Hàn Quốc."]],
+   note:"에 chỉ hướng đến nơi.",
+   vocab:[["에","đến (nơi chốn)"],["가다","đi"],["오다","đến"],["학교","trường"],["집","nhà"]],
+   dlg:[["어디에 갑니까?","Bạn đi đâu?"],["학교에 가요.","Tôi đi đến trường."]],
+   fill:[["학교___ 가요.","에","Đi đến trường."],["집___ 와요.","에","Về nhà."],["한국___ 와요.","에","Đến Hàn Quốc."]]},
+
+  {id:6, title:"명사 에 있다/없다", formula:"N + 에 + 있다/없다", focus:"Có / không có ở nơi nào",
+   ex:[["책상에 책이 있어요.","Trên bàn có sách."],["집에 사람이 없어요.","Ở nhà không có người."],["교실에 의자가 있어요.","Trong lớp có ghế."]],
+   note:"에 chỉ nơi tồn tại.",
+   vocab:[["있다","có"],["없다","không có"],["책상","bàn"],["교실","lớp"],["집","nhà"]],
+   dlg:[["책상에 무엇이 있습니까?","Trên bàn có gì?"],["책이 있어요.","Có sách."]],
+   fill:[["책상___ 책이 있어요.","에","Trên bàn có sách."],["집___ 사람이 없어요.","에","Ở nhà không có người."],["교실___ 의자가 있어요.","에","Trong lớp có ghế."]]},
+
+  {id:7, title:"명사 에서", formula:"N + 에서 + hành động", focus:"Làm gì tại nơi nào",
+   ex:[["학교에서 공부해요.","Tôi học ở trường."],["집에서 쉬어요.","Tôi nghỉ ở nhà."],["도서관에서 책을 읽어요.","Tôi đọc sách ở thư viện."]],
+   note:"에서 chỉ nơi hành động diễn ra.",
+   vocab:[["에서","tại (nơi)"],["공부하다","học"],["쉬다","nghỉ"],["도서관","thư viện"],["읽다","đọc"]],
+   dlg:[["어디에서 공부해요?","Bạn học ở đâu?"],["학교에서 공부해요.","Tôi học ở trường."]],
+   fill:[["학교___ 공부해요.","에서","Học ở trường."],["집___ 쉬어요.","에서","Nghỉ ở nhà."],["도서관___ 책을 읽어요.","에서","Đọc sách ở thư viện."]]},
+
+  {id:8, title:"명사 에게", formula:"N + 에게", focus:"Cho ai đó (trang trọng)",
+   ex:[["친구에게 전화해요.","Tôi gọi điện cho bạn."],["선생님에게 물어봐요.","Tôi hỏi thầy giáo."],["동생에게 줘요.","Tôi đưa cho em."]],
+   note:"에게 dùng cho người, trang trọng hơn 한테.",
+   vocab:[["에게","cho (ai)"],["전화하다","gọi điện"],["물어보다","hỏi"],["주다","đưa/cho"],["친구","bạn"]],
+   dlg:[["누구에게 전화해요?","Bạn gọi điện cho ai?"],["친구에게 전화해요.","Tôi gọi cho bạn."]],
+   fill:[["친구___ 전화해요.","에게","Gọi cho bạn."],["선생님___ 물어봐요.","에게","Hỏi thầy."],["동생___ 줘요.","에게","Đưa cho em."]]},
+
+  {id:9, title:"동사 아요/어요", formula:"Động từ + 아요 / 어요", focus:"Hiện tại lịch sự",
+   ex:[["가요.","Tôi đi."],["먹어요.","Tôi ăn."],["공부해요.","Tôi học."]],
+   note:"ㅏ,ㅗ → 아요; còn lại → 어요; 하다 → 해요.",
+   vocab:[["가다","đi"],["먹다","ăn"],["마시다","uống"],["공부하다","học"],["보다","xem"]],
+   dlg:[["지금 무엇을 해요?","Bây giờ bạn làm gì?"],["공부해요.","Tôi học."]],
+   fill:[["가___ .","아요","Đi."],["먹___ .","어요","Ăn."],["공부___ .","해요","Học."]]},
+
+  {id:10, title:"동사 았어요/었어요", formula:"Động từ + 았어요 / 었어요", focus:"Quá khứ",
+   ex:[["갔어요.","Tôi đã đi."],["먹었어요.","Tôi đã ăn."],["공부했어요.","Tôi đã học."]],
+   note:"Quá khứ của 아요/어요.",
+   vocab:[["갔어요","đã đi"],["먹었어요","đã ăn"],["했어요","đã làm"],["어제","hôm qua"],["지난주","tuần trước"]],
+   dlg:[["어제 무엇을 했어요?","Hôm qua bạn đã làm gì?"],["공부했어요.","Tôi đã học."]],
+   fill:[["가___ .","았어요","Đã đi."],["먹___ .","었어요","Đã ăn."],["공부___ .","했어요","Đã học."]]},
+
+  {id:11, title:"동사 안 / 지 않다", formula:"안 + Động từ / Động từ + 지 않다", focus:"Phủ định",
+   ex:[["안 가요.","Tôi không đi."],["먹지 않아요.","Tôi không ăn."],["공부하지 않아요.","Tôi không học."]],
+   note:"안 dùng trước, -지 않다 dùng sau (trang trọng hơn).",
+   vocab:[["안","không"],["않다","không (trợ)"],["가다","đi"],["먹다","ăn"],["하다","làm"]],
+   dlg:[["안 가요?","Bạn không đi à?"],["네, 안 가요.","Vâng, tôi không đi."]],
+   fill:[["___ 가요.","안","Không đi."],["먹지 ___ .","않아요","Không ăn."],["공부하지 ___ .","않아요","Không học."]]},
+
+  {id:12, title:"동사 못 / 지 못하다", formula:"못 + Động từ / Động từ + 지 못하다", focus:"Không thể",
+   ex:[["못 가요.","Tôi không thể đi."],["먹지 못해요.","Tôi không thể ăn."],["수영하지 못해요.","Tôi không thể bơi."]],
+   note:"Phủ định khả năng.",
+   vocab:[["못","không thể"],["못하다","không thể"],["수영","bơi"],["운전","lái xe"],["요리","nấu ăn"]],
+   dlg:[["수영할 수 있어요?","Bạn biết bơi không?"],["아니요, 못 해요.","Không, tôi không biết."]],
+   fill:[["___ 가요.","못","Không thể đi."],["먹지 ___ .","못해요","Không thể ăn."],["수영하지 ___ .","못해요","Không thể bơi."]]},
+
+  {id:13, title:"동사 고 싶다", formula:"Động từ + 고 싶다", focus:"Muốn làm gì",
+   ex:[["한국에 가고 싶어요.","Tôi muốn đi Hàn Quốc."],["김치를 먹고 싶어요.","Tôi muốn ăn kimchi."],["쉬고 싶어요.","Tôi muốn nghỉ."]],
+   note:"Chỉ dùng với động từ.",
+   vocab:[["싶다","muốn"],["가고 싶다","muốn đi"],["먹고 싶다","muốn ăn"],["배","bụng"],["고프다","đói"]],
+   dlg:[["무엇을 먹고 싶어요?","Bạn muốn ăn gì?"],["김치를 먹고 싶어요.","Tôi muốn ăn kimchi."]],
+   fill:[["한국에 ___ 싶어요.","가고","Muốn đi Hàn Quốc."],["김치를 ___ 싶어요.","먹고","Muốn ăn kimchi."],["___ 싶어요.","쉬고","Muốn nghỉ."]]},
+
+  {id:14, title:"동사 고 싶어 하다", formula:"Động từ + 고 싶어 하다", focus:"Ai đó muốn làm gì",
+   ex:[["친구가 가고 싶어 해요.","Bạn tôi muốn đi."],["동생이 먹고 싶어 해요.","Em tôi muốn ăn."],["아버지가 쉬고 싶어 하세요.","Bố tôi muốn nghỉ."]],
+   note:"Dùng khi nói về ý muốn của người khác (ngôi 3).",
+   vocab:[["싶어 하다","muốn (người khác)"],["친구","bạn"],["동생","em"],["아버지","bố"],["어머니","mẹ"]],
+   dlg:[["친구가 무엇을 하고 싶어 해요?","Bạn ấy muốn làm gì?"],["친구가 가고 싶어 해요.","Bạn ấy muốn đi."]],
+   fill:[["친구가 ___ 싶어 해요.","가고","Bạn muốn đi."],["동생이 ___ 싶어 해요.","먹고","Em muốn ăn."],["아버지가 ___ 싶어 하세요.","쉬고","Bố muốn nghỉ."]]},
+
+  {id:15, title:"동사 (으)세요", formula:"Động từ + 으세요 (batchim) / 세요 (không batchim)", focus:"Yêu cầu lịch sự",
+   ex:[["앉으세요.","Mời ngồi."],["가세요.","Mời đi."],["읽으세요.","Mời đọc."]],
+   note:"Câu mệnh lệnh lịch sự.",
+   vocab:[["앉다","ngồi"],["가다","đi"],["읽다","đọc"],["오다","đến"],["쓰다","viết"]],
+   dlg:[["여기 앉으세요.","Mời ngồi đây."],["감사합니다.","Cảm ơn."]],
+   fill:[["___ .","앉으세요","Mời ngồi."],["___ .","가세요","Mời đi."],["___ .","읽으세요","Mời đọc."]]},
+
+  {id:16, title:"동사 (으)십시오", formula:"Động từ + 으십시오 / 십시오", focus:"Yêu cầu trang trọng",
+   ex:[["앉으십시오.","Xin mời ngồi."],["가십시오.","Xin mời đi."],["읽으십시오.","Xin mời đọc."]],
+   note:"Trang trọng hơn (으)세요.",
+   vocab:[["십시오","xin mời (trang trọng)"],["앉다","ngồi"],["가다","đi"],["읽다","đọc"],["기다리다","đợi"]],
+   dlg:[["앉으십시오.","Xin mời ngồi."],["감사합니다.","Cảm ơn."]],
+   fill:[["___ .","앉으십시오","Mời ngồi."],["___ .","가십시오","Mời đi."],["___ .","읽으십시오","Mời đọc."]]},
+
+  {id:17, title:"동사 (으)ㄹ 거예요", formula:"Động từ + 을 거예요 / ㄹ 거예요", focus:"Tương lai / dự định",
+   ex:[["내일 갈 거예요.","Ngày mai tôi sẽ đi."],["먹을 거예요.","Tôi sẽ ăn."],["공부할 거예요.","Tôi sẽ học."]],
+   note:"Diễn tả dự định tương lai.",
+   vocab:[["내일","ngày mai"],["갈 거예요","sẽ đi"],["먹을 거예요","sẽ ăn"],["할 거예요","sẽ làm"],["주말","cuối tuần"]],
+   dlg:[["주말에 무엇을 할 거예요?","Cuối tuần bạn sẽ làm gì?"],["공부할 거예요.","Tôi sẽ học."]],
+   fill:[["내일 ___ 거예요.","갈","Ngày mai sẽ đi."],["___ 거예요.","먹을","Sẽ ăn."],["___ 거예요.","공부할","Sẽ học."]]},
+
+  {id:18, title:"동사 (으)ㄹ게요", formula:"Động từ + 을게요 / ㄹ게요", focus:"Tôi sẽ ... (hứa)",
+   ex:[["제가 할게요.","Tôi sẽ làm."],["전화할게요.","Tôi sẽ gọi điện."],["기다릴게요.","Tôi sẽ đợi."]],
+   note:"Hứa hẹn, ý chí người nói.",
+   vocab:[["할게요","tôi sẽ làm"],["전화할게요","sẽ gọi"],["기다릴게요","sẽ đợi"],["도와줄게요","sẽ giúp"]],
+   dlg:[["누가 할 거예요?","Ai sẽ làm?"],["제가 할게요.","Tôi sẽ làm."]],
+   fill:[["제가 ___ .","할게요","Tôi sẽ làm."],["___ .","전화할게요","Sẽ gọi điện."],["___ .","기다릴게요","Sẽ đợi."]]},
+
+  {id:19, title:"동사 (으)ㅂ시다", formula:"Động từ + ㅂ시다 / 읍시다", focus:"Hãy cùng ...",
+   ex:[["같이 공부합시다.","Hãy cùng học."],["점심을 먹읍시다.","Hãy cùng ăn trưa."],["갑시다.","Hãy cùng đi."]],
+   note:"Đề nghị cùng làm (trang trọng vừa).",
+   vocab:[["같이","cùng nhau"],["공부합시다","cùng học"],["먹읍시다","cùng ăn"],["갑시다","cùng đi"]],
+   dlg:[["같이 공부합시다.","Cùng học nhé."],["좋아요.","Được."]],
+   fill:[["같이 ___ .","공부합시다","Cùng học."],["점심을 ___ .","먹읍시다","Cùng ăn trưa."],["___ .","갑시다","Cùng đi."]]},
+
+  {id:20, title:"동사 (으)ㄹ까요?", formula:"Động từ + 을까요? / ㄹ까요?", focus:"Có nên ... không?",
+   ex:[["같이 갈까요?","Cùng đi nhé?"],["뭐 먹을까요?","Ăn gì nhỉ?"],["할까요?","Làm không?"]],
+   note:"Đề nghị / hỏi ý kiến.",
+   vocab:[["갈까요","đi không?"],["먹을까요","ăn không?"],["할까요","làm không?"],["볼까요","xem không?"]],
+   dlg:[["같이 갈까요?","Cùng đi nhé?"],["좋아요.","Được."]],
+   fill:[["같이 ___ 까요?","갈","Cùng đi nhé?"],["뭐 ___ 까요?","먹을","Ăn gì nhỉ?"],["___ 까요?","할","Làm không?"]]},
+
+  {id:21, title:"동사 (으)려고 하다", formula:"Động từ + 으려고 하다 / 려고 하다", focus:"Định làm gì",
+   ex:[["한국에 가려고 해요.","Tôi định đi Hàn Quốc."],["운동하려고 해요.","Tôi định tập thể dục."],["사려고 해요.","Tôi định mua."]],
+   note:"Dự định, ý định.",
+   vocab:[["려고 하다","định"],["운동","tập thể dục"],["사다","mua"],["만나다","gặp"],["여행","du lịch"]],
+   dlg:[["무엇을 하려고 해요?","Bạn định làm gì?"],["운동하려고 해요.","Tôi định tập thể dục."]],
+   fill:[["한국에 ___ 해요.","가려고","Định đi Hàn Quốc."],["___ 해요.","운동하려고","Định tập thể dục."],["___ 해요.","사려고","Định mua."]]},
+
+  {id:22, title:"동사 아/어 보다", formula:"Động từ + 아/어 보다", focus:"Thử làm gì",
+   ex:[["김치를 먹어 봤어요.","Tôi đã thử ăn kimchi."],["가 보세요.","Hãy thử đi xem."],["입어 봤어요.","Tôi đã thử mặc."]],
+   note:"Trải nghiệm, thử làm.",
+   vocab:[["보다","thử"],["먹어 봤어요","đã thử ăn"],["가 봤어요","đã thử đi"],["입어 봤어요","đã thử mặc"]],
+   dlg:[["김치를 먹어 봤어요?","Bạn đã thử ăn kimchi chưa?"],["네, 먹어 봤어요.","Vâng, tôi đã thử."]],
+   fill:[["김치를 ___ 봤어요.","먹어","Đã thử ăn kimchi."],["___ 봤어요.","가","Đã thử đi."],["___ 봤어요.","입어","Đã thử mặc."]]},
+
+  {id:23, title:"동사 앉/었- (Quá khứ 2)", formula:"Động từ + 았- / 었-", focus:"Ôn lại quá khứ",
+   ex:[["가았어요.","Đã đi."],["먹었어요.","Đã ăn."],["했어요.","Đã làm."]],
+   note:"Ôn tập quá khứ.",
+   vocab:[["어제","hôm qua"],["지난주","tuần trước"],["갔어요","đã đi"],["먹었어요","đã ăn"]],
+   dlg:[["어제 어디에 갔어요?","Hôm qua bạn đã đi đâu?"],["학교에 갔어요.","Tôi đã đi học."]],
+   fill:[["어제 학교에 ___ .","갔어요","Hôm qua đã đi học."],["밥을 ___ .","먹었어요","Đã ăn cơm."],["공부___ .","했어요","Đã học."]]},
+
+  {id:24, title:"동작동사 고 2", formula:"Động từ + 고", focus:"Nối hành động",
+   ex:[["먹고 자요.","Ăn rồi ngủ."],["공부하고 놀아요.","Học rồi chơi."],["가고 싶어요.","Muốn đi."]],
+   note:"Nối hai hành động.",
+   vocab:[["먹고","ăn rồi"],["자다","ngủ"],["놀다","chơi"],["공부하고","học rồi"],["쉬고","nghỉ rồi"]],
+   dlg:[["먹고 자요.","Ăn rồi ngủ."],["공부하고 놀아요.","Học rồi chơi."]],
+   fill:[["먹___ 자요.","고","Ăn rồi ngủ."],["공부___ 놀아요.","하고","Học rồi chơi."],["쉬___ 가요.","고","Nghỉ rồi đi."]]},
+
+  {id:25, title:"동작동사 고 싶다", formula:"Động từ + 고 싶다", focus:"Muốn làm gì",
+   ex:[["한국에 가고 싶어요.","Muốn đi Hàn Quốc."],["먹고 싶어요.","Muốn ăn."],["자고 싶어요.","Muốn ngủ."]],
+   note:"Ôn tập.",
+   vocab:[["싶다","muốn"],["자고 싶어요","muốn ngủ"],["가고 싶어요","muốn đi"],["먹고 싶어요","muốn ăn"]],
+   dlg:[["무엇을 하고 싶어요?","Bạn muốn làm gì?"],["자고 싶어요.","Tôi muốn ngủ."]],
+   fill:[["한국에 ___ 싶어요.","가고","Muốn đi HQ."],["밥을 ___ 싶어요.","먹고","Muốn ăn cơm."],["___ 싶어요.","자고","Muốn ngủ."]]},
+
+  {id:26, title:"동작동사 고 싶어 하다", formula:"Động từ + 고 싶어 하다", focus:"Người khác muốn",
+   ex:[["친구가 가고 싶어 해요.","Bạn muốn đi."],["동생이 먹고 싶어 해요.","Em muốn ăn."],["아버지가 쉬고 싶어 하세요.","Bố muốn nghỉ."]],
+   note:"Ngôi 3.",
+   vocab:[["싶어 하다","muốn (người khác)"],["친구","bạn"],["동생","em"],["아버지","bố"]],
+   dlg:[["친구가 무엇을 하고 싶어 해요?","Bạn ấy muốn làm gì?"],["친구가 가고 싶어 해요.","Bạn ấy muốn đi."]],
+   fill:[["친구가 ___ 싶어 해요.","가고","Bạn muốn đi."],["동생이 ___ 싶어 해요.","먹고","Em muốn ăn."],["아버지가 ___ 싶어 하세요.","쉬고","Bố muốn nghỉ."]]},
+
+  {id:27, title:"동작동사 (으)세요", formula:"Động từ + 으세요 / 세요", focus:"Yêu cầu lịch sự",
+   ex:[["앉으세요.","Mời ngồi."],["가세요.","Mời đi."],["읽으세요.","Mời đọc."]],
+   note:"Ôn tập.",
+   vocab:[["앉으세요","mời ngồi"],["가세요","mời đi"],["읽으세요","mời đọc"],["오세요","mời đến"]],
+   dlg:[["여기 앉으세요.","Mời ngồi đây."],["감사합니다.","Cảm ơn."]],
+   fill:[["___ .","앉으세요","Mời ngồi."],["___ .","가세요","Mời đi."],["___ .","오세요","Mời đến."]]},
+
+  {id:28, title:"명사 (으)로 1", formula:"N + 으로 (có batchim trừ ㄹ) / 로 (không batchim hoặc ㄹ)", focus:"Đến nơi / bằng phương tiện",
+   ex:[["집으로 가요.","Về nhà."],["버스로 가요.","Đi bằng xe buýt."],["학교로 와요.","Đến trường."]],
+   note:"Chỉ hướng hoặc phương tiện.",
+   vocab:[["으로","đến / bằng"],["로","đến / bằng"],["버스","xe buýt"],["지하철","tàu điện"],["집","nhà"]],
+   dlg:[["어떻게 가요?","Bạn đi bằng gì?"],["버스로 가요.","Đi bằng xe buýt."]],
+   fill:[["버스___ 가요.","로","Đi bằng xe buýt."],["집___ 가요.","으로","Về nhà."],["지하철___ 가요.","로","Đi bằng tàu điện."]]},
+
+  {id:29, title:"명사 에게/한테/께", formula:"N + 에게 / 한테 / 께", focus:"Cho ai đó",
+   ex:[["친구에게 전화해요.","Gọi cho bạn."],["선생님한테 물어봐요.","Hỏi thầy."],["할머니께 드려요.","Biếu bà."]],
+   note:"에게 (trang trọng), 한테 (thân mật), 께 (kính ngữ).",
+   vocab:[["에게","cho (trang trọng)"],["한테","cho (thân mật)"],["께","cho (kính ngữ)"],["할머니","bà"]],
+   dlg:[["누구에게 전화해요?","Bạn gọi cho ai?"],["친구에게 전화해요.","Gọi cho bạn."]],
+   fill:[["친구___ 전화해요.","에게","Gọi cho bạn."],["선생님___ 물어봐요.","한테","Hỏi thầy."],["할머니___ 드려요.","께","Biếu bà."]]},
+
+  {id:30, title:"으 탈락", formula:"Động từ có 으 + nguyên âm → bỏ 으", focus:"Quy tắc bỏ 으",
+   ex:[["쓰다 → 써요.","Viết."],["끄다 → 꺼요.","Tắt."],["바쁘다 → 바빠요.","Bận."]],
+   note:"Khi gặp nguyên âm, 으 bị lược bỏ.",
+   vocab:[["쓰다","viết"],["끄다","tắt"],["바쁘다","bận"],["예쁘다","đẹp"],["크다","to"]],
+   dlg:[["지금 뭐 해요?","Bạn đang làm gì?"],["편지 써요.","Tôi viết thư."]],
+   fill:[["쓰다 → ___ .","써요","Viết."],["끄다 → ___ .","꺼요","Tắt."],["바쁘다 → ___ .","바빠요","Bận."]]},
+
+  {id:31, title:"동사 지만", formula:"Động/Tính từ + 지만", focus:"Nhưng",
+   ex:[["비싸지만 맛있어요.","Đắt nhưng ngon."],["가고 싶지만 시간이 없어요.","Muốn đi nhưng không có thời gian."],["작지만 예뻐요.","Nhỏ nhưng đẹp."]],
+   note:"Tương phản.",
+   vocab:[["지만","nhưng"],["비싸다","đắt"],["맛있다","ngon"],["시간","thời gian"],["작다","nhỏ"]],
+   dlg:[["비싸지만 맛있어요.","Đắt nhưng ngon."],["그래요?","Thế à?"]],
+   fill:[["비싸___ 맛있어요.","지만","Đắt nhưng ngon."],["작___ 예뻐요.","지만","Nhỏ nhưng đẹp."],["어렵___ 재미있어요.","지만","Khó nhưng vui."]]},
+
+  {id:32, title:"명사 보다", formula:"N + 보다", focus:"Hơn (so sánh)",
+   ex:[["나보다 키가 커요.","Cao hơn tôi."],["이것보다 싸요.","Rẻ hơn cái này."],["친구보다 잘해요.","Giỏi hơn bạn."]],
+   note:"So sánh hơn.",
+   vocab:[["보다","hơn"],["크다","to/cao"],["싸다","rẻ"],["잘하다","giỏi"],["키","chiều cao"]],
+   dlg:[["누가 더 커요?","Ai cao hơn?"],["나보다 친구가 커요.","Bạn cao hơn tôi."]],
+   fill:[["나___ 키가 커요.","보다","Cao hơn tôi."],["이것___ 싸요.","보다","Rẻ hơn cái này."],["친구___ 잘해요.","보다","Giỏi hơn bạn."]]},
+
+  {id:33, title:"명사 만", formula:"N + 만", focus:"Chỉ",
+   ex:[["물만 마셔요.","Tôi chỉ uống nước."],["나만 있어요.","Chỉ có tôi."],["이것만 사요.","Chỉ mua cái này."]],
+   note:"Nhấn mạnh 'chỉ'.",
+   vocab:[["만","chỉ"],["물","nước"],["나","tôi"],["이것","cái này"],["사다","mua"]],
+   dlg:[["무엇을 마셔요?","Bạn uống gì?"],["물만 마셔요.","Tôi chỉ uống nước."]],
+   fill:[["물___ 마셔요.","만","Chỉ uống nước."],["나___ 있어요.","만","Chỉ có tôi."],["이것___ 사요.","만","Chỉ mua cái này."]]},
+
+  {id:34, title:"명사 (으)로 2", formula:"N + 으로 / 로", focus:"Bằng / theo",
+   ex:[["한국어로 말해요.","Nói bằng tiếng Hàn."],["이것으로 해요.","Làm bằng cái này."],["버스로 가요.","Đi bằng xe buýt."]],
+   note:"Phương tiện / ngôn ngữ / nguyên liệu.",
+   vocab:[["으로","bằng"],["로","bằng"],["한국어","tiếng Hàn"],["말하다","nói"],["버스","xe buýt"]],
+   dlg:[["무엇으로 해요?","Làm bằng gì?"],["한국어로 해요.","Làm bằng tiếng Hàn."]],
+   fill:[["한국어___ 말해요.","로","Nói bằng tiếng Hàn."],["버스___ 가요.","로","Đi bằng xe buýt."],["이것___ 해요.","으로","Làm bằng cái này."]]},
+
+  {id:35, title:"명사 에서 명사 까지", formula:"N + 에서 N + 까지 / N + 부터 N + 까지", focus:"Từ ... đến ...",
+   ex:[["집에서 학교까지 가요.","Đi từ nhà đến trường."],["9시부터 5시까지 일해요.","Làm từ 9h đến 5h."],["서울에서 부산까지 가요.","Đi từ Seoul đến Busan."]],
+   note:"Khoảng cách / thời gian.",
+   vocab:[["에서","từ"],["까지","đến"],["부터","từ"],["서울","Seoul"],["부산","Busan"]],
+   dlg:[["어디에서 어디까지 가요?","Bạn đi từ đâu đến đâu?"],["집에서 학교까지 가요.","Đi từ nhà đến trường."]],
+   fill:[["집___ 학교까지 가요.","에서","Từ nhà đến trường."],["9시___ 5시까지 일해요.","부터","Từ 9h đến 5h."],["서울___ 부산까지 가요.","에서","Từ Seoul đến Busan."]]},
+
+  {id:36, title:"동작동사 아/어서 1", formula:"Động từ + 아/어서", focus:"Vì / Rồi",
+   ex:[["배고파서 밥을 먹어요.","Vì đói nên ăn cơm."],["집에 가서 쉬어요.","Về nhà rồi nghỉ."],["비가 와서 집에 있어요.","Vì mưa nên ở nhà."]],
+   note:"Nguyên nhân hoặc trình tự.",
+   vocab:[["아서","vì/rồi"],["어서","vì/rồi"],["배고프다","đói"],["비","mưa"],["가다","đi"]],
+   dlg:[["왜 밥을 먹어요?","Sao bạn ăn cơm?"],["배고파서 먹어요.","Vì đói nên ăn."]],
+   fill:[["배고파___ 밥을 먹어요.","서","Vì đói nên ăn."],["집에 가___ 쉬어요.","서","Về nhà rồi nghỉ."],["비가 와___ 집에 있어요.","서","Vì mưa nên ở nhà."]]},
+
+  {id:37, title:"동사 (으)시-", formula:"Động từ + 으시- / 시-", focus:"Kính ngữ",
+   ex:[["선생님께서 가세요.","Thầy đi."],["아버지께서 오세요.","Bố đến."],["할머니께서 주무세요.","Bà ngủ."]],
+   note:"Kính ngữ với chủ ngữ người lớn.",
+   vocab:[["께서","kính ngữ chủ ngữ"],["가시다","đi (kính)"],["오시다","đến (kính)"],["주무시다","ngủ (kính)"]],
+   dlg:[["선생님께서 어디에 가세요?","Thầy đi đâu ạ?"],["학교에 가세요.","Thầy đi đến trường."]],
+   fill:[["선생님께서 ___ .","가세요","Thầy đi."],["아버지께서 ___ .","오세요","Bố đến."],["할머니께서 ___ .","주무세요","Bà ngủ."]]},
+
+  {id:38, title:"명사 에게서/한테서/께", formula:"N + 에게서 / 한테서 / 께", focus:"Từ ai đó",
+   ex:[["친구에게서 와요.","Đến từ bạn."],["선생님한테서 들었어요.","Nghe từ thầy."],["할머니께 받았어요.","Nhận từ bà."]],
+   note:"Nguồn gốc (từ ai).",
+   vocab:[["에게서","từ (ai)"],["한테서","từ (ai)"],["께","từ (kính)"],["듣다","nghe"],["받다","nhận"]],
+   dlg:[["누구에게서 들었어요?","Bạn nghe từ ai?"],["친구에게서 들었어요.","Nghe từ bạn."]],
+   fill:[["친구___ 와요.","에게서","Đến từ bạn."],["선생님___ 들었어요.","한테서","Nghe từ thầy."],["할머니___ 받았어요.","께","Nhận từ bà."]]},
+
+  {id:39, title:"동사 (으)는 겁니다", formula:"Động từ + 는 겁니다 / 거예요", focus:"Là ... (danh từ hóa)",
+   ex:[["공부하는 겁니다.","Là việc học."],["가는 거예요.","Là đi đấy."],["먹는 거예요.","Là ăn đấy."]],
+   note:"Danh từ hóa hành động.",
+   vocab:[["는 겁니다","là việc"],["거예요","là ... đấy"],["공부하다","học"],["가다","đi"],["먹다","ăn"]],
+   dlg:[["무엇을 하는 거예요?","Bạn đang làm gì đấy?"],["공부하는 거예요.","Là học đấy."]],
+   fill:[["공부하___ 겁니다.","는","Là việc học."],["가___ 거예요.","는","Là đi đấy."],["먹___ 거예요.","는","Là ăn đấy."]]},
+
+  {id:40, title:"동작동사 (으)는 까요? / (으)ㅂ시다", formula:"Động từ + 는 까요? / ㅂ시다", focus:"Hỏi / đề nghị",
+   ex:[["같이 갈까요?","Cùng đi nhé?"],["같이 공부합시다.","Cùng học."],["뭐 먹을까요?","Ăn gì nhỉ?"]],
+   note:"Ôn tập đề nghị.",
+   vocab:[["갈까요","đi không?"],["먹을까요","ăn không?"],["공부합시다","cùng học"],["갑시다","cùng đi"]],
+   dlg:[["같이 갈까요?","Cùng đi nhé?"],["좋아요.","Được."]],
+   fill:[["같이 ___ 까요?","갈","Cùng đi nhé?"],["같이 ___ 시다.","공부합","Cùng học."],["뭐 ___ 까요?","먹을","Ăn gì nhỉ?"]]},
+
+  {id:41, title:"못 동작동사 / 지 못하다", formula:"못 + Động từ / Động từ + 지 못하다", focus:"Không thể",
+   ex:[["못 가요.","Không thể đi."],["먹지 못해요.","Không thể ăn."],["수영하지 못해요.","Không thể bơi."]],
+   note:"Ôn tập.",
+   vocab:[["못","không thể"],["못하다","không thể"],["수영","bơi"],["운전","lái xe"],["요리","nấu ăn"]],
+   dlg:[["수영할 수 있어요?","Bạn biết bơi không?"],["아니요, 못 해요.","Không, tôi không biết."]],
+   fill:[["___ 가요.","못","Không thể đi."],["먹지 ___ .","못해요","Không thể ăn."],["수영하지 ___ .","못해요","Không thể bơi."]]},
+
+  {id:42, title:"동작동사 겠-1", formula:"Động từ + 겠어요", focus:"Sẽ / Có lẽ",
+   ex:[["저는 가겠어요.","Tôi sẽ đi."],["맛있겠어요!","Chắc ngon lắm!"],["하겠어요.","Tôi sẽ làm."]],
+   note:"Ý chí / dự đoán.",
+   vocab:[["겠어요","sẽ / chắc"],["가겠어요","sẽ đi"],["하겠어요","sẽ làm"],["맛있겠어요","chắc ngon"]],
+   dlg:[["누가 할 거예요?","Ai sẽ làm?"],["제가 하겠어요.","Tôi sẽ làm."]],
+   fill:[["저는 ___ .","가겠어요","Tôi sẽ đi."],["___ !","맛있겠어요","Chắc ngon lắm!"],["제가 ___ .","하겠어요","Tôi sẽ làm."]]},
+
+  {id:43, title:"르 탈락", formula:"Động từ có 르 + nguyên âm → bỏ 르, thêm ㄹㄹ", focus:"Quy tắc bỏ 르",
+   ex:[["모르다 → 몰라요.","Không biết."],["빠르다 → 빨라요.","Nhanh."],["부르다 → 불러요.","Gọi."]],
+   note:"르 + nguyên âm → ㄹㄹ.",
+   vocab:[["모르다","không biết"],["빠르다","nhanh"],["부르다","gọi"],["고르다","chọn"],["다르다","khác"]],
+   dlg:[["몰라요?","Bạn không biết à?"],["네, 몰라요.","Vâng, tôi không biết."]],
+   fill:[["모르다 → ___ .","몰라요","Không biết."],["빠르다 → ___ .","빨라요","Nhanh."],["부르다 → ___ .","불러요","Gọi."]]},
+
+  {id:44, title:"동작동사 (으)는 수 있다/없다", formula:"Động từ + 을 수 있다/없다 / ㄹ 수 있다/없다", focus:"Có thể / không thể",
+   ex:[["한국어를 할 수 있어요.","Có thể nói tiếng Hàn."],["갈 수 없어요.","Không thể đi."],["먹을 수 있어요.","Có thể ăn."]],
+   note:"Khả năng.",
+   vocab:[["수 있다","có thể"],["수 없다","không thể"],["하다","làm"],["가다","đi"],["먹다","ăn"]],
+   dlg:[["한국어를 할 수 있어요?","Bạn nói được tiếng Hàn không?"],["네, 할 수 있어요.","Vâng, tôi có thể."]],
+   fill:[["한국어를 ___ 수 있어요.","할","Có thể nói tiếng Hàn."],["___ 수 없어요.","갈","Không thể đi."],["___ 수 있어요.","먹을","Có thể ăn."]]},
+
+  {id:45, title:"동사 아/어서 2", formula:"Động từ + 아/어서", focus:"Vì / Rồi (ôn tập)",
+   ex:[["배고파서 밥을 먹어요.","Vì đói nên ăn."],["집에 가서 쉬어요.","Về nhà rồi nghỉ."],["비가 와서 집에 있어요.","Vì mưa nên ở nhà."]],
+   note:"Ôn tập nguyên nhân/trình tự.",
+   vocab:[["아서","vì/rồi"],["어서","vì/rồi"],["배고프다","đói"],["비","mưa"],["집","nhà"]],
+   dlg:[["왜 밥을 먹어요?","Sao bạn ăn?"],["배고파서 먹어요.","Vì đói nên ăn."]],
+   fill:[["배고파___ 먹어요.","서","Vì đói nên ăn."],["집에 가___ 쉬어요.","서","Về nhà rồi nghỉ."],["비가 와___ 집에 있어요.","서","Vì mưa nên ở nhà."]]},
+
+  {id:46, title:"동작동사 지 말다", formula:"Động từ + 지 말다", focus:"Đừng làm gì",
+   ex:[["가지 마세요.","Đừng đi."],["먹지 마세요.","Đừng ăn."],["울지 마세요.","Đừng khóc."]],
+   note:"Phủ định mệnh lệnh.",
+   vocab:[["지 마세요","đừng"],["가다","đi"],["먹다","ăn"],["울다","khóc"],["걱정하다","lo"]],
+   dlg:[["가지 마세요.","Đừng đi."],["왜요?","Sao vậy?"]],
+   fill:[["___ 마세요.","가지","Đừng đi."],["___ 마세요.","먹지","Đừng ăn."],["___ 마세요.","울지","Đừng khóc."]]},
+
+  {id:47, title:"동작동사 (으)는 게요", formula:"Động từ + 을게요 / ㄹ게요", focus:"Tôi sẽ ... (hứa)",
+   ex:[["제가 할게요.","Tôi sẽ làm."],["전화할게요.","Sẽ gọi điện."],["기다릴게요.","Sẽ đợi."]],
+   note:"Hứa hẹn.",
+   vocab:[["할게요","sẽ làm"],["전화할게요","sẽ gọi"],["기다릴게요","sẽ đợi"],["도와줄게요","sẽ giúp"]],
+   dlg:[["누가 할 거예요?","Ai sẽ làm?"],["제가 할게요.","Tôi sẽ làm."]],
+   fill:[["제가 ___ .","할게요","Tôi sẽ làm."],["___ .","전화할게요","Sẽ gọi."],["___ .","기다릴게요","Sẽ đợi."]]},
+
+  {id:48, title:"동사 (으)니까 1", formula:"Động/Tính từ + 으니까 / 니까", focus:"Vì / Nên",
+   ex:[["비가 오니까 우산을 가져가세요.","Vì mưa nên mang ô."],["바쁘니까 나중에 얘기해요.","Vì bận nên lát nữa nói."],["추우니까 옷을 입으세요.","Vì lạnh nên mặc áo."]],
+   note:"Nguyên nhân, thường dùng trong mệnh lệnh/đề nghị.",
+   vocab:[["으니까","vì/nên"],["니까","vì/nên"],["비","mưa"],["우산","ô"],["바쁘다","bận"]],
+   dlg:[["왜 우산을 가져가요?","Sao bạn mang ô?"],["비가 오니까 가져가요.","Vì mưa nên mang."]],
+   fill:[["비가 오___ 우산을 가져가세요.","니까","Vì mưa nên mang ô."],["바쁘___ 나중에 얘기해요.","니까","Vì bận nên lát nữa nói."],["추우___ 옷을 입으세요.","니까","Vì lạnh nên mặc áo."]]},
+
+  {id:49, title:"동작동사 고 있다", formula:"Động từ + 고 있다", focus:"Đang làm gì",
+   ex:[["밥을 먹고 있어요.","Đang ăn cơm."],["공부하고 있어요.","Đang học."],["가고 있어요.","Đang đi."]],
+   note:"Hiện tại tiếp diễn.",
+   vocab:[["고 있다","đang"],["먹고 있어요","đang ăn"],["공부하고 있어요","đang học"],["가고 있어요","đang đi"]],
+   dlg:[["지금 뭐 해요?","Bây giờ bạn làm gì?"],["밥을 먹고 있어요.","Tôi đang ăn cơm."]],
+   fill:[["밥을 ___ 있어요.","먹고","Đang ăn cơm."],["___ 있어요.","공부하고","Đang học."],["___ 있어요.","가고","Đang đi."]]},
+
+  {id:50, title:"명사 과/와", formula:"N + 과 (có batchim) / 와 (không batchim)", focus:"Và (với)",
+   ex:[["밥과 김치를 먹어요.","Ăn cơm và kimchi."],["친구와 가요.","Đi với bạn."],["책과 연필이 있어요.","Có sách và bút chì."]],
+   note:"과/와 nối danh từ, nghĩa 'và'.",
+   vocab:[["과","và (có batchim)"],["와","và (không batchim)"],["밥","cơm"],["김치","kimchi"],["친구","bạn"]],
+   dlg:[["무엇을 먹어요?","Bạn ăn gì?"],["밥과 김치를 먹어요.","Ăn cơm và kimchi."]],
+   fill:[["밥___ 김치를 먹어요.","과","Cơm và kimchi."],["친구___ 가요.","와","Đi với bạn."],["책___ 연필이 있어요.","과","Sách và bút."]]}
+];
+
+extra.forEach(e => {
+  chapters.push({
+    id: e.id, type: "skeleton",
+    title: `Bài ${e.id}: ${e.title}`,
+    focus: e.focus,
+    vocab: e.vocab.map(v => ({kr:v[0], vi:v[1], tag:"Mẫu câu tham khảo"})),
+    grammar: [{
+      title: e.title,
+      formula: e.formula,
+      examples: e.ex.map(ex => ({kr: ex[0], vi: ex[1]})),
+      note: e.note
+    }],
+    dialogues: [{
+      scene: `Hội thoại mẫu – Bài ${e.id}`,
+      lines: e.dlg.map(d => ({s:"가", kr:d[0], vi:d[1]}))
+    }],
+    fill: e.fill.map(f => ({sent:f[0], answer:f[1], vi:f[2]})),
+    cards: e.vocab.map(v => ({front:v[0], back:v[1]}))
+  });
+});
+
+/* ============ RENDER ============ */
+function renderChaptersBar() {
+  const bar = document.getElementById('chapters-bar');
+  bar.innerHTML = chapters.map(c =>
+    `<div class="chap-pill" id="pill-${c.id}" onclick="showChapter(${c.id})">Bài ${c.id}</div>`
+  ).join('');
+}
+
+function renderChapters() {
+  const container = document.getElementById('chapters-container');
+  container.innerHTML = chapters.map((c, idx) => `
+    <div class="chapter" id="chap-${c.id}">
+      <div class="chap-header">
+        <div class="label">CHẶNG ${String(c.id).padStart(2,'0')} / ${chapters.length}</div>
+        <h2>${c.title}</h2>
+        <div class="focus">${c.focus}</div>
+        <span class="badge ${c.type}">${c.type==='full'?'✅ Nội dung đầy đủ từ sách':'🧩 Mẫu câu tham khảo (theo ngữ pháp)'}</span>
+      </div>
+
+      <div class="section">
+        <h3>🧩 Từ vựng trọng tâm</h3>
+        <div class="vocab-grid">
+          ${c.vocab.map(v => `
+            <div class="vocab-card">
+              <span class="tag ${v.tag==='Mở rộng'?'ext':''}">${v.tag}</span>
+              <div class="kr">${v.kr}</div>
+              <div class="vi">${v.vi}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>🧠 Mẫu câu và ngữ pháp</h3>
+        ${c.grammar.map(g => `
+          <div class="grammar-block">
+            <h4>${g.title}</h4>
+            <div class="formula">${g.formula}</div>
+            ${g.examples.map(e => `
+              <div class="ex">
+                <div class="kr">${e.kr}</div>
+                <div class="vi">${e.vi}</div>
+              </div>
+            `).join('')}
+            <div class="note">💡 ${g.note}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section">
+        <h3>🎥 Hội thoại tình huống</h3>
+        ${c.dialogues.map(d => `
+          <div class="dialogue">
+            <div class="scene-title">${d.scene}</div>
+            ${d.lines.map(l => `
+              <div class="line">
+                <div class="speaker ${l.s==='나'?'b':''}">${l.s}</div>
+                <div class="text">
+                  <div class="kr">${l.kr}</div>
+                  <div class="vi">${l.vi}</div>
+                </div>
+                <button class="play-btn" onclick="speak('${l.kr.replace(/'/g,"\\'")}')">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section">
+        <h3>✍️ Nghe và điền từ vào chỗ trống</h3>
+        ${c.fill.map((f,i) => `
+          <div class="fill-card">
+            <div class="sent">${f.sent.replace('___','<span class="blank">?</span>')}</div>
+            <div class="vi" style="font-size:.9em;color:#777;font-style:italic;">Nghĩa: ${f.vi}</div>
+            <div class="fill-input-row">
+              <input class="fill-input" id="fi-${c.id}-${i}" placeholder="Gõ từ còn thiếu..."
+                     onkeydown="if(event.key==='Enter') checkFill(${c.id},${i})">
+              <button class="btn" onclick="checkFill(${c.id},${i})">Kiểm tra</button>
+              <button class="btn secondary" onclick="speak('${f.sent.replace('___', f.answer).replace(/'/g,"\\'")}')">🔊 Nghe</button>
+            </div>
+            <div class="fill-feedback" id="ff-${c.id}-${i}"></div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section">
+        <h3>🏁 Lật thẻ – Ghi nhớ cuối chặng</h3>
+        <div class="card-grid">
+          ${c.cards.map(k => `
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+              <div class="flip-inner">
+                <div class="flip-front">${k.front}</div>
+                <div class="flip-back">${k.back}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="chap-footer">
+        <button class="btn secondary" onclick="markDone(${c.id})">✅ Đánh dấu đã học</button>
+      </div>
+
+      <div class="nav-btns">
+        ${idx > 0 ? `<button class="btn secondary" onclick="showChapter(${chapters[idx-1].id})">⬅ Bài trước</button>` : '<span></span>'}
+        ${idx < chapters.length-1 ? `<button class="btn" onclick="showChapter(${chapters[idx+1].id})">Bài tiếp ➡</button>` : '<span></span>'}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============ LOGIC ============ */
+function showChapter(id) {
+  document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.chap-pill').forEach(el => el.classList.remove('active'));
+  document.getElementById('chap-'+id).classList.add('active');
+  document.getElementById('pill-'+id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgressInfo();
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) { alert("Trình duyệt không hỗ trợ phát âm."); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ko-KR';
+  utter.rate = 0.85;
+  const koVoice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith('ko'));
+  if (koVoice) utter.voice = koVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+function checkFill(cid, idx) {
+  const chap = chapters.find(c => c.id === cid);
+  const answer = chap.fill[idx].answer;
+  const input = document.getElementById(`fi-${cid}-${idx}`);
+  const fb = document.getElementById(`ff-${cid}-${idx}`);
+  const user = input.value.trim();
+  if (!user) {
+    fb.className = 'fill-feedback show wrong';
+    fb.textContent = "⚠️ Hãy nhập câu trả lời.";
+    return;
+  }
+  if (user === answer) {
+    input.classList.add('correct'); input.classList.remove('wrong');
+    fb.className = 'fill-feedback show correct';
+    fb.textContent = `✅ Chính xác! ${answer}`;
+  } else {
+    input.classList.add('wrong'); input.classList.remove('correct');
+    fb.className = 'fill-feedback show wrong';
+    fb.textContent = `❌ Chưa đúng. Đáp án: ${answer}`;
+  }
+  input.disabled = true;
+}
+
+function markDone(id) {
+  localStorage.setItem('done-chap-'+id, '1');
+  const pill = document.getElementById('pill-'+id);
+  if (pill) pill.classList.add('done');
+  updateProgressInfo();
+  alert('Đã đánh dấu hoàn thành bài ' + id + '! 🎉');
+}
+
+function updateProgressInfo() {
+  let done = 0;
+  chapters.forEach(c => {
+    if (localStorage.getItem('done-chap-'+c.id) === '1') done++;
+  });
+  document.getElementById('progress-info').textContent = `Tiến độ: ${done}/${chapters.length} chặng`;
+}
+
+function loadProgress() {
+  chapters.forEach(c => {
+    if (localStorage.getItem('done-chap-'+c.id) === '1') {
+      const pill = document.getElementById('pill-'+c.id);
+      if (pill) pill.classList.add('done');
+    }
+  });
+  updateProgressInfo();
+}
+
+/* ============ INIT ============ */
+renderChaptersBar();
+renderChapters();
+showChapter(1);
+loadProgress();
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+}
+</script>
+</body>
+</html>
